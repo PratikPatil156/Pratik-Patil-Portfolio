@@ -1,0 +1,209 @@
+import React from 'react';
+import { Plus } from 'lucide-react';
+
+const FEATURED_PROJECTS = [
+  {
+    num: '01.',
+    badge: 'Featured Platform',
+    title: 'SMARTHIRE ENTERPRISE',
+    category: 'AI RECRUITMENT & ATS MATCHING PLATFORM',
+    tagline: 'AI-driven resume screening with real-time ATS match scoring.',
+    description: 'Parses candidate resumes in real-time against job requirements with automated ATS scoring algorithms, interactive pipeline dashboards, Google Meet dynamic scheduling, and JWT/Bcrypt security.',
+    image: 'images/projects/project-1.webp?v=5',
+    mediaLabel: 'SMARTHIRE // ATS PLATFORM',
+    github: 'https://github.com/PratikPatil156',
+    details: 'Architected with FastAPI, React.js, and MySQL. Features Bcrypt password encryption, PDF/DOCX multi-format parsers, and Docker containerization.',
+    stack: ['React.js', 'FastAPI', 'Python', 'MySQL', 'JWT Auth', 'Docker']
+  },
+  {
+    num: '02.',
+    badge: 'Generative AI & RAG',
+    title: 'NOVAQUEST AI',
+    category: 'MULTILINGUAL RAG DOCUMENT QA SYSTEM',
+    tagline: 'Multilingual RAG architecture powered by LangChain & Groq.',
+    description: 'Privacy-first self-hosted RAG platform answering English, Hindi, and Hinglish queries with LangChain, Groq API (LLaMA-3), ChromaDB vector store, and 100% Pytest chunk ID stability.',
+    image: 'images/projects/project-2.webp?v=5',
+    mediaLabel: 'NOVAQUEST // VECTOR ENGINE',
+    github: 'https://github.com/PratikPatil156',
+    details: 'Sub-second semantic vector retrieval with ChromaDB, multi-turn conversational memory, cross-lingual embeddings, and REST endpoints.',
+    stack: ['LangChain', 'ChromaDB', 'Groq API', 'Python', 'FastAPI', 'Docker']
+  },
+  {
+    num: '03.',
+    badge: 'Multimodal AI & Video RAG',
+    title: 'YOUTUBE AI AGENT',
+    category: 'INTERACTIVE VIDEO ANALYZER & TIMESTAMPED RAG ENGINE',
+    tagline: 'Interactive YouTube video analyzer & timestamped RAG chat engine.',
+    description: 'Developed an interactive YouTube video analyzer generating structured lesson overviews and 5-question comprehension quizzes using Groq LLMs. Built a vector-grounded RAG chat engine with Hugging Face embeddings and FAISS, enabling users to ask questions with exact timestamp citations.',
+    image: 'images/projects/project-3.webp?v=5',
+    mediaLabel: 'YOUTUBE AI // MULTIMODAL RAG',
+    github: 'https://github.com/PratikPatil156',
+    details: 'Designed a full-stack architecture with FastAPI backend and React frontend, implementing rate-limit safeguards, bilingual support (English & Hindi), and FAISS similarity search.',
+    stack: ['LangChain', 'Groq API', 'Hugging Face', 'FAISS', 'FastAPI', 'React.js']
+  },
+  {
+    num: '04.',
+    badge: 'Multi-Agent & LangGraph',
+    title: 'AI BLOG GENERATION AGENT',
+    category: 'ORCHESTRATOR-WORKER MULTI-AGENT SYSTEM',
+    tagline: 'Multi-agent blog generation with LangGraph Orchestrator-Worker graph.',
+    description: 'Built a multi-agent blog generation system using LangGraph’s Orchestrator-Worker architecture with Planner, Router, Worker, and Reducer nodes for parallel task execution. Integrated Tavily Search API for research and used LangSmith to trace and debug agent runs and output quality.',
+    image: 'images/projects/project-4.webp?v=5',
+    mediaLabel: 'LANGGRAPH // MULTI-AGENT GRAPH',
+    github: 'https://github.com/PratikPatil156',
+    details: 'Features cyclical LangGraph multi-agent execution, state reducer aggregation, dynamic web research via Tavily, and production observability with LangSmith.',
+    stack: ['Python', 'LangGraph', 'LangChain', 'Groq API', 'LangSmith', 'Tavily API', 'Streamlit']
+  },
+  {
+    num: '05.',
+    badge: 'Stateful Agents & Tool Calling',
+    title: 'SMARTCHAT AI',
+    category: 'STATEFUL AI AGENT WITH TOOL CALLING',
+    tagline: 'Stateful AI agent with tool calling and SQLite session persistence.',
+    description: 'Developed a stateful AI agent with LangGraph and Groq LPU, implementing tool/function calling (Search, Math) and context management through SQLite-backed session persistence. Added LangSmith observability to trace tool calls and agent state across conversations.',
+    image: 'images/projects/project-5.webp?v=5',
+    mediaLabel: 'SMARTCHAT // STATEFUL AGENT',
+    github: 'https://github.com/PratikPatil156',
+    details: 'Stateful LangGraph architecture with checkpointed SQLite memory, real-time function calling, conversational context retrieval, and LangSmith telemetry.',
+    stack: ['Python', 'LangGraph', 'LangChain', 'LangSmith', 'Groq API', 'SQLite', 'Streamlit']
+  },
+  {
+    num: '06.',
+    badge: 'Computer Vision & Deep Learning',
+    title: 'GREENCLASSIFY',
+    category: 'CNN-BASED VEGETABLE IMAGE CLASSIFICATION',
+    tagline: 'Vegetable image classification powered by TensorFlow CNN.',
+    description: 'Developed a CNN-based deep learning model for automated vegetable image classification using TensorFlow and Python. Implemented image preprocessing, feature extraction, data augmentation, and dataset optimization pipelines to achieve 99.8% classification accuracy across 50+ vegetable varieties.',
+    image: 'images/projects/project-6.webp?v=6',
+    mediaLabel: 'GREENCLASSIFY // CNN VISION',
+    github: 'https://github.com/PratikPatil156',
+    details: 'Applied computer vision and convolutional neural network concepts for real-time classification, hyperparameter tuning, and lightweight Flask REST API inference.',
+    stack: ['Python', 'Flask', 'TensorFlow', 'CNN', 'Computer Vision', 'NumPy', 'Pillow', 'React.js']
+  },
+  {
+    num: '07.',
+    badge: 'Machine Learning & NLP',
+    title: 'RESTAURANT RECOMMENDATION SYSTEM',
+    category: 'CONTENT-BASED ML RECOMMENDER ENGINE',
+    tagline: 'Personalized restaurant discovery with TF-IDF and Cosine Similarity.',
+    description: 'Developed a content-based restaurant recommendation system using TF-IDF Vectorization and Cosine Similarity to suggest similar dining spots based on user preferences. Performed data cleaning and feature engineering on a large-scale Zomato dataset, serving real-time predictions through an interactive Flask web application.',
+    image: 'images/projects/project-7.webp?v=6',
+    mediaLabel: 'RECOMMENDER // TF-IDF NLP',
+    github: 'https://github.com/PratikPatil156',
+    details: 'Generated personalized recommendations by vectorizing cuisines, ratings, cost, and customer reviews using Scikit-learn and Pandas with sub-second similarity matching.',
+    stack: ['Python', 'Flask', 'Scikit-learn', 'Pandas', 'TF-IDF', 'Cosine Similarity', 'HTML/CSS']
+  }
+];
+
+export default function Projects() {
+  return (
+    <section id="projects" className="at-projects-section max-w-7xl mx-auto px-6 sm:px-14 border-t border-white/5 scroll-mt-24 select-none">
+      
+      {/* Section Header */}
+      <header className="at-project-header">
+        <div>
+          <p className="text-[11px] font-mono tracking-[0.25em] text-neutral-400 uppercase">
+            A selection of what I build
+          </p>
+          <h2 className="at-project-title-large font-display text-white">
+            SELECTED <span className="what-i-can-do-gradient">WORK.</span>
+          </h2>
+        </div>
+        <p className="text-xs sm:text-sm text-neutral-400 max-w-xs pb-1 leading-relaxed font-sans hidden md:block">
+          From intelligent assistants to real-world platforms. Ideas, engineered into something useful.
+        </p>
+      </header>
+
+      {/* Alternating Project List */}
+      <div className="at-project-list">
+        {FEATURED_PROJECTS.map((project, index) => {
+          const isReversed = index % 2 !== 0;
+
+          return (
+            <article 
+              key={index} 
+              className={`at-project-row group ${isReversed ? 'reversed' : ''}`}
+            >
+              {/* Media Stage */}
+              <div className="at-media-stage">
+                <div className="at-project-media">
+                  <img 
+                    src={project.image} 
+                    alt={project.title} 
+                    className="at-project-image"
+                    loading="lazy"
+                  />
+                  <span className="at-media-label">{project.mediaLabel}</span>
+                </div>
+              </div>
+
+              {/* Project Copy */}
+              <div className="at-project-copy">
+                <div className="at-project-rule" aria-hidden="true">
+                  <span />
+                </div>
+                
+                <div className="at-project-index">
+                  <span>{project.num}</span>
+                  <span>{project.badge}</span>
+                </div>
+
+                <h3 className="at-project-heading font-display">
+                  {project.title}
+                </h3>
+
+                <p className="at-project-category">
+                  {project.category}
+                </p>
+
+                <p className="at-project-tagline font-sans">
+                  {project.tagline}
+                </p>
+
+                <p className="at-project-description font-sans">
+                  {project.description}
+                </p>
+
+                {/* Actions */}
+                <div className="at-project-actions">
+                  <a 
+                    href={project.github} 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="at-lime-btn"
+                  >
+                    <span>GitHub</span>
+                    <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                      <line x1="6" y1="3" x2="6" y2="15"></line>
+                      <circle cx="18" cy="6" r="3"></circle>
+                      <circle cx="6" cy="18" r="3"></circle>
+                      <path d="M18 9a9 9 0 0 1-9 9"></path>
+                    </svg>
+                  </a>
+                </div>
+
+                {/* Details Accordion */}
+                <details className="at-project-details">
+                  <summary>
+                    <span>Stack &amp; project details</span>
+                    <Plus className="w-3.5 h-3.5 transition-transform" />
+                  </summary>
+                  <div className="at-project-details-content">
+                    <p>{project.details}</p>
+                    <ul>
+                      {project.stack.map((item, sIdx) => (
+                        <li key={sIdx}>{item}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </details>
+
+              </div>
+            </article>
+          );
+        })}
+      </div>
+
+    </section>
+  );
+}
