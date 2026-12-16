@@ -73,7 +73,7 @@ export default function Services() {
   }, [activeIndex]);
 
   return (
-    <section id="services" className="py-24 sm:py-28 px-6 sm:px-14 max-w-7xl mx-auto border-t border-white/5 scroll-mt-24 select-none">
+    <section id="services" className="py-20 sm:py-28 px-5 sm:px-14 max-w-7xl mx-auto border-t border-white/5 scroll-mt-24 select-none">
       
       {/* SECTION HEADER */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12 sm:mb-16">
@@ -85,10 +85,10 @@ export default function Services() {
 
         {/* Right Giant Metallic Typography */}
         <div className="text-left sm:text-right select-none">
-          <h2 className="text-5xl sm:text-7xl lg:text-8xl font-black tracking-tight text-white font-display leading-[0.88] uppercase">
+          <h2 className="text-5xl sm:text-7xl lg:text-8xl font-black tracking-normal sm:tracking-tight [word-spacing:0.08em] text-white font-display leading-[0.88] uppercase">
             WHAT I
           </h2>
-          <div className="text-5xl sm:text-7xl lg:text-8xl font-black tracking-tight font-display leading-[0.88] uppercase what-i-can-do-gradient">
+          <div className="text-5xl sm:text-7xl lg:text-8xl font-black tracking-normal sm:tracking-tight [word-spacing:0.08em] font-display leading-[0.88] uppercase what-i-can-do-gradient">
             CAN DO
           </div>
         </div>
@@ -121,15 +121,15 @@ export default function Services() {
               ref={(el) => (rowRefs.current[idx] = el)}
               onMouseEnter={() => setActiveIndex(idx)}
               onClick={() => setActiveIndex(idx)}
-              className={`relative z-10 w-full cursor-pointer border-b px-6 sm:px-10 py-6 sm:py-7 transition-colors duration-200 ${
+              className={`relative z-10 w-full cursor-pointer border-b px-4 sm:px-10 py-5 sm:py-7 transition-colors duration-200 ${
                 isActive ? 'border-black/20' : 'border-white/10'
               }`}
             >
-              <div className="flex items-start justify-between gap-4">
+              <div className="flex items-start justify-between gap-3 sm:gap-4">
                 
                 {/* Number */}
                 <span
-                  className={`text-sm sm:text-base font-mono w-10 sm:w-16 flex-shrink-0 pt-0.5 transition-colors duration-200 ${
+                  className={`text-sm sm:text-base font-mono w-7 sm:w-16 flex-shrink-0 pt-0.5 transition-colors duration-200 ${
                     isActive ? 'text-black font-bold' : 'text-neutral-500 font-medium'
                   }`}
                 >

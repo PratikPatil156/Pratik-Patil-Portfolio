@@ -3,7 +3,7 @@ import { ArrowUpRight } from 'lucide-react';
 
 export default function About({ onOpenAura }) {
   return (
-    <section id="about" className="relative pt-24 sm:pt-28 lg:pt-32 pb-32 px-6 sm:px-14 max-w-7xl mx-auto overflow-hidden scroll-mt-24">
+    <section id="about" className="relative pt-16 sm:pt-28 lg:pt-32 pb-20 sm:pb-32 px-5 sm:px-14 max-w-7xl mx-auto overflow-hidden scroll-mt-24">
       
       {/* Giant Metallic Typography "Intro" (Aligned exactly with Card Starting Left Edge) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 relative z-0 mb-[-20px] sm:mb-[-30px] lg:mb-[-42px]">
@@ -24,7 +24,7 @@ export default function About({ onOpenAura }) {
             <img 
               src="pratik-cutout.webp?v=3" 
               alt="Pratik Patil - Developer & Builder" 
-              className="h-[440px] sm:h-[500px] lg:h-[560px] w-auto object-contain object-bottom drop-shadow-[0_25px_60px_rgba(0,0,0,0.95)]"
+              className="h-[340px] sm:h-[500px] lg:h-[560px] w-auto object-contain object-bottom drop-shadow-[0_25px_60px_rgba(0,0,0,0.95)]"
             />
           </div>
           <div className="text-[11px] font-mono tracking-[0.25em] text-neutral-400 mt-4 uppercase text-center font-semibold">
@@ -34,7 +34,7 @@ export default function About({ onOpenAura }) {
 
         {/* Right Column: Luxury Dark Glass Card */}
         <div className="lg:col-span-7">
-          <div className="rounded-3xl bg-[#0f0f12]/90 border border-white/10 p-7 sm:p-10 lg:p-12 shadow-[0_20px_60px_rgba(0,0,0,0.8)] backdrop-blur-2xl space-y-5">
+          <div className="rounded-3xl bg-[#0f0f12]/90 border border-white/10 p-6 sm:p-10 lg:p-12 shadow-[0_20px_60px_rgba(0,0,0,0.8)] backdrop-blur-2xl space-y-5">
             
             <p className="text-neutral-300 text-sm sm:text-[15px] lg:text-base leading-relaxed font-sans">
               Hey, I'm <strong className="text-white font-bold">Pratik Patil</strong> — an <strong className="text-white font-semibold">AI Developer &amp; Python Full Stack Engineer</strong> with 11 months of internship experience at <strong className="text-white font-semibold">Star Softech</strong> building production web apps and intelligent automation systems using <strong className="text-white font-semibold">Python</strong>, <strong className="text-white font-semibold">FastAPI</strong>, <strong className="text-white font-semibold">React.js</strong>, and <strong className="text-white font-semibold">MySQL</strong>.

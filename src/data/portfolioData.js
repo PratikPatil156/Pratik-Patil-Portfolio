@@ -3,9 +3,9 @@
 export const personalInfo = {
   name: "PRATIK",
   fullName: "Pratik Patil",
-  titlePrimary: "Software",
-  titleSecondary: "Developer",
-  subtitle: "& AI Engineer",
+  titlePrimary: "AI",
+  titleSecondary: "Engineer",
+  subtitle: "& Software Developer",
   email: "pratikarjunpatil2863@gmail.com",
   phone: "+91 8767182863",
   phoneRaw: "+918767182863",

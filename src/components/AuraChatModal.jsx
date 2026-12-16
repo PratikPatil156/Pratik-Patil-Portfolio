@@ -55,22 +55,26 @@ export default function AuraChatModal({ isOpen: controlledOpen, setIsOpen: setCo
   return (
     <>
       {/* Floating Pill Trigger Widget */}
-      <div className="fixed bottom-6 right-6 z-40">
+      <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40">
         <button
           onClick={() => setIsOpen(!isOpen)}
-          className="flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-[#11131a]/90 border border-white/15 hover:border-[#ccff00]/60 text-white shadow-2xl backdrop-blur-xl transition-all duration-300 group hover:scale-105"
+          className="flex items-center gap-2 sm:gap-2.5 px-3 py-2 sm:px-4 sm:py-2.5 rounded-full bg-[#11131a]/90 border border-white/15 hover:border-[#ccff00]/60 text-white shadow-2xl backdrop-blur-xl transition-all duration-300 group hover:scale-105"
+          aria-label="Chat with AURA"
         >
           <div className="w-6 h-6 rounded-full bg-[#ccff00]/20 flex items-center justify-center text-[#ccff00]">
             <Bot className="w-3.5 h-3.5" />
           </div>
-          <span className="text-xs font-semibold tracking-wider font-display">Chat with <strong className="text-[#ccff00]">AURA</strong></span>
+          <span className="text-xs font-semibold tracking-wider font-display">
+            <span className="hidden sm:inline">Chat with </span>
+            <strong className="text-[#ccff00]">AURA</strong>
+          </span>
           <span className="w-2 h-2 rounded-full bg-[#ccff00] shadow-[0_0_8px_#ccff00] animate-pulse"></span>
         </button>
       </div>
 
       {/* Interactive Chat Popup */}
       {isOpen && (
-        <div className="fixed bottom-20 right-6 z-50 w-80 sm:w-96 rounded-2xl bg-[#0e0e11] border border-white/10 shadow-2xl overflow-hidden flex flex-col h-[460px] animate-fade-in backdrop-blur-2xl">
+        <div className="fixed bottom-16 right-4 left-4 sm:left-auto sm:bottom-20 sm:right-6 z-50 sm:w-96 rounded-2xl bg-[#0e0e11] border border-white/10 shadow-2xl overflow-hidden flex flex-col h-[65vh] max-h-[460px] animate-fade-in backdrop-blur-2xl">
           {/* Header */}
           <div className="p-4 bg-neutral-900/90 border-b border-white/10 flex items-center justify-between">
             <div className="flex items-center gap-2.5">

@@ -67,7 +67,7 @@ export default function Footer() {
         </div>
 
         {/* Bottom Row: Copyright & Back to Top (Clean & Professional) */}
-        <div className="flex items-center justify-between text-[11px] font-sans text-[#a7b69a] mt-12 pt-6 border-t border-white/5">
+        <div className="flex flex-wrap items-center justify-between gap-3 text-[11px] font-sans text-[#a7b69a] mt-12 pt-6 pb-14 sm:pb-0 border-t border-white/5">
           <p>&copy; 2026 {personalInfo.fullName}. All rights reserved.</p>
           <a href="#home" className="inline-flex items-center gap-1.5 text-[#d4ddcc] hover:text-[#c5ff00] transition-colors">
             <span>Back to top</span>

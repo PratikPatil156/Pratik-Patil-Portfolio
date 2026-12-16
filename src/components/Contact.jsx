@@ -151,12 +151,12 @@ export default function Contact() {
   }, []);
 
   return (
-    <section id="contact" className="py-24 sm:py-32 px-6 sm:px-14 max-w-7xl mx-auto border-t border-white/5 scroll-mt-24 relative select-none overflow-hidden">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+    <section id="contact" className="py-20 sm:py-32 px-5 sm:px-14 max-w-7xl mx-auto border-t border-white/5 scroll-mt-24 relative select-none overflow-hidden">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
         
         {/* Left Column: Rotating Dotted 3D Globe + Typography */}
-        <div className="lg:col-span-6 relative flex flex-col justify-between min-h-[480px]">
-          <div className="absolute -top-10 left-0 sm:left-4 lg:left-8 w-[420px] h-[420px] sm:w-[520px] sm:h-[520px] pointer-events-none select-none z-0">
+        <div className="lg:col-span-6 relative flex flex-col justify-between min-h-0 lg:min-h-[480px]">
+          <div className="absolute -top-6 sm:-top-10 left-1/2 -translate-x-1/2 sm:translate-x-0 sm:left-4 lg:left-8 w-[320px] h-[320px] sm:w-[520px] sm:h-[520px] pointer-events-none select-none z-0">
             <canvas ref={canvasRef} className="w-full h-full block" />
           </div>
 
@@ -181,7 +181,7 @@ export default function Contact() {
               <div>
                 <a 
                   href={`mailto:${personalInfo.email}`}
-                  className="inline-flex items-center gap-1.5 text-base sm:text-lg font-medium text-white hover:text-[#ccff00] transition-colors group"
+                  className="inline-flex items-center gap-1.5 text-base sm:text-lg font-medium text-white hover:text-[#ccff00] transition-colors group break-all sm:break-normal"
                 >
                   <span>{personalInfo.email}</span>
                   <span className="text-sm font-sans transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
