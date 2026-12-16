@@ -1,5 +1,5 @@
 import React from 'react';
-import { Plus } from 'lucide-react';
+import { Plus, ArrowUpRight } from 'lucide-react';
 
 const FEATURED_PROJECTS = [
   {
@@ -11,6 +11,7 @@ const FEATURED_PROJECTS = [
     description: 'Parses candidate resumes in real-time against job requirements with automated ATS scoring algorithms, interactive pipeline dashboards, Google Meet dynamic scheduling, and JWT/Bcrypt security.',
     image: 'images/projects/project-1.webp?v=5',
     mediaLabel: 'SMARTHIRE // ATS PLATFORM',
+    liveUrl: 'https://smarthire-web-xba5.onrender.com/',
     github: 'https://github.com/PratikPatil156',
     details: 'Architected with FastAPI, React.js, and MySQL. Features Bcrypt password encryption, PDF/DOCX multi-format parsers, and Docker containerization.',
     stack: ['React.js', 'FastAPI', 'Python', 'MySQL', 'JWT Auth', 'Docker']
@@ -24,12 +25,27 @@ const FEATURED_PROJECTS = [
     description: 'Privacy-first self-hosted RAG platform answering English, Hindi, and Hinglish queries with LangChain, Groq API (LLaMA-3), ChromaDB vector store, and 100% Pytest chunk ID stability.',
     image: 'images/projects/project-2.webp?v=5',
     mediaLabel: 'NOVAQUEST // VECTOR ENGINE',
+    liveUrl: 'https://novaquest-web.onrender.com/',
     github: 'https://github.com/PratikPatil156',
     details: 'Sub-second semantic vector retrieval with ChromaDB, multi-turn conversational memory, cross-lingual embeddings, and REST endpoints.',
     stack: ['LangChain', 'ChromaDB', 'Groq API', 'Python', 'FastAPI', 'Docker']
   },
   {
     num: '03.',
+    badge: 'Stateful Agents & Tool Calling',
+    title: 'SMARTCHAT AI',
+    category: 'STATEFUL AI AGENT WITH TOOL CALLING',
+    tagline: 'Stateful AI agent with tool calling and SQLite session persistence.',
+    description: 'Developed a stateful AI agent with LangGraph and Groq LPU, implementing tool/function calling (Search, Math) and context management through SQLite-backed session persistence. Added LangSmith observability to trace tool calls and agent state across conversations.',
+    image: 'images/projects/project-5.webp?v=5',
+    mediaLabel: 'SMARTCHAT // STATEFUL AGENT',
+    liveUrl: 'https://smartchat-ai-jxzn.onrender.com/',
+    github: 'https://github.com/PratikPatil156',
+    details: 'Stateful LangGraph architecture with checkpointed SQLite memory, real-time function calling, conversational context retrieval, and LangSmith telemetry.',
+    stack: ['Python', 'LangGraph', 'LangChain', 'LangSmith', 'Groq API', 'SQLite', 'Streamlit']
+  },
+  {
+    num: '04.',
     badge: 'Multimodal AI & Video RAG',
     title: 'YOUTUBE AI AGENT',
     category: 'INTERACTIVE VIDEO ANALYZER & TIMESTAMPED RAG ENGINE',
@@ -42,7 +58,7 @@ const FEATURED_PROJECTS = [
     stack: ['LangChain', 'Groq API', 'Hugging Face', 'FAISS', 'FastAPI', 'React.js']
   },
   {
-    num: '04.',
+    num: '05.',
     badge: 'Multi-Agent & LangGraph',
     title: 'AI BLOG GENERATION AGENT',
     category: 'ORCHESTRATOR-WORKER MULTI-AGENT SYSTEM',
@@ -53,19 +69,6 @@ const FEATURED_PROJECTS = [
     github: 'https://github.com/PratikPatil156',
     details: 'Features cyclical LangGraph multi-agent execution, state reducer aggregation, dynamic web research via Tavily, and production observability with LangSmith.',
     stack: ['Python', 'LangGraph', 'LangChain', 'Groq API', 'LangSmith', 'Tavily API', 'Streamlit']
-  },
-  {
-    num: '05.',
-    badge: 'Stateful Agents & Tool Calling',
-    title: 'SMARTCHAT AI',
-    category: 'STATEFUL AI AGENT WITH TOOL CALLING',
-    tagline: 'Stateful AI agent with tool calling and SQLite session persistence.',
-    description: 'Developed a stateful AI agent with LangGraph and Groq LPU, implementing tool/function calling (Search, Math) and context management through SQLite-backed session persistence. Added LangSmith observability to trace tool calls and agent state across conversations.',
-    image: 'images/projects/project-5.webp?v=5',
-    mediaLabel: 'SMARTCHAT // STATEFUL AGENT',
-    github: 'https://github.com/PratikPatil156',
-    details: 'Stateful LangGraph architecture with checkpointed SQLite memory, real-time function calling, conversational context retrieval, and LangSmith telemetry.',
-    stack: ['Python', 'LangGraph', 'LangChain', 'LangSmith', 'Groq API', 'SQLite', 'Streamlit']
   },
   {
     num: '06.',
@@ -166,11 +169,22 @@ export default function Projects() {
 
                 {/* Actions */}
                 <div className="at-project-actions">
+                  {project.liveUrl && (
+                    <a 
+                      href={project.liveUrl} 
+                      target="_blank" 
+                      rel="noopener noreferrer"
+                      className="at-lime-btn"
+                    >
+                      <span>Live Demo</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </a>
+                  )}
                   <a 
                     href={project.github} 
                     target="_blank" 
                     rel="noopener noreferrer"
-                    className="at-lime-btn"
+                    className={project.liveUrl ? 'at-outline-btn' : 'at-lime-btn'}
                   >
                     <span>GitHub</span>
                     <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
