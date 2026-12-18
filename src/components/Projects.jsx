@@ -1,5 +1,5 @@
-import React from 'react';
-import { Plus, ArrowUpRight } from 'lucide-react';
+import React, { useState } from 'react';
+import { Plus, ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react';
 
 const FEATURED_PROJECTS = [
   {
@@ -37,7 +37,15 @@ const FEATURED_PROJECTS = [
     category: 'STATEFUL AI AGENT WITH TOOL CALLING',
     tagline: 'Stateful AI agent with tool calling and SQLite session persistence.',
     description: 'Developed a stateful AI agent with LangGraph and Groq LPU, implementing tool/function calling (Search, Math) and context management through SQLite-backed session persistence. Added LangSmith observability to trace tool calls and agent state across conversations.',
-    image: 'images/projects/project-5.webp?v=5',
+    image: 'images/projects/smartchat-1.webp?v=1',
+    images: [
+      { src: 'images/projects/smartchat-1.webp?v=1', label: 'Landing Page' },
+      { src: 'images/projects/smartchat-2.webp?v=1', label: 'Capabilities & Stack' },
+      { src: 'images/projects/smartchat-3.webp?v=1', label: 'Chat Workspace' },
+      { src: 'images/projects/smartchat-4.webp?v=1', label: 'Tools & MCP Servers' },
+      { src: 'images/projects/smartchat-5.webp?v=1', label: 'Code Generation' },
+      { src: 'images/projects/smartchat-6.webp?v=1', label: 'Structured Responses' }
+    ],
     mediaLabel: 'SMARTCHAT // STATEFUL AGENT',
     liveUrl: 'https://smartchat-ai-jxzn.onrender.com/',
     github: 'https://github.com/PratikPatil156',
@@ -98,6 +106,96 @@ const FEATURED_PROJECTS = [
   }
 ];
 
+function ProjectMedia({ project }) {
+  const slides =
+    project.images && project.images.length > 0
+      ? project.images
+      : [{ src: project.image, label: project.title }];
+  const [activeIdx, setActiveIdx] = useState(0);
+  const hasGallery = slides.length > 1;
+  const current = slides[activeIdx];
+
+  const handlePrev = () => {
+    setActiveIdx((prev) => (prev - 1 + slides.length) % slides.length);
+  };
+
+  const handleNext = () => {
+    setActiveIdx((prev) => (prev + 1) % slides.length);
+  };
+
+  return (
+    <div className="at-media-stage">
+      <div className="at-project-media">
+        <img
+          src={current.src}
+          alt={hasGallery ? `${project.title} - ${current.label}` : project.title}
+          className="at-project-image"
+          loading="lazy"
+        />
+        <span className="at-media-label">{project.mediaLabel}</span>
+
+        {hasGallery && (
+          <>
+            <button
+              type="button"
+              onClick={handlePrev}
+              aria-label={`Previous ${project.title} screenshot`}
+              className="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-black/70 hover:bg-[#ccff00] text-white hover:text-black border border-white/20 hover:border-[#ccff00] backdrop-blur-md flex items-center justify-center transition-all duration-200 shadow-lg cursor-pointer"
+            >
+              <ChevronLeft className="w-4 h-4" />
+            </button>
+            <button
+              type="button"
+              onClick={handleNext}
+              aria-label={`Next ${project.title} screenshot`}
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-black/70 hover:bg-[#ccff00] text-white hover:text-black border border-white/20 hover:border-[#ccff00] backdrop-blur-md flex items-center justify-center transition-all duration-200 shadow-lg cursor-pointer"
+            >
+              <ChevronRight className="w-4 h-4" />
+            </button>
+          </>
+        )}
+      </div>
+
+      {hasGallery && (
+        <div className="mt-3 space-y-2">
+          <div className="flex items-center justify-between text-[11px] font-mono text-neutral-400 px-0.5">
+            <span className="text-neutral-300 truncate">{current.label}</span>
+            <span className="text-[#ccff00] font-semibold flex-shrink-0">
+              {String(activeIdx + 1).padStart(2, '0')} / {String(slides.length).padStart(2, '0')}
+            </span>
+          </div>
+
+          <div className="grid grid-cols-6 gap-1.5 sm:gap-2">
+            {slides.map((slide, idx) => {
+              const isSelected = idx === activeIdx;
+              return (
+                <button
+                  key={idx}
+                  type="button"
+                  onClick={() => setActiveIdx(idx)}
+                  aria-label={`View ${slide.label}`}
+                  className={`relative rounded-md overflow-hidden border transition-all duration-200 aspect-[16/9] bg-[#090a10] cursor-pointer ${
+                    isSelected
+                      ? 'border-[#ccff00] ring-1 ring-[#ccff00]/50 opacity-100 scale-[1.02]'
+                      : 'border-white/10 opacity-55 hover:opacity-90 hover:border-white/30'
+                  }`}
+                >
+                  <img
+                    src={slide.src}
+                    alt={`${project.title} thumbnail ${idx + 1}`}
+                    className="w-full h-full object-cover object-top"
+                    loading="lazy"
+                  />
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
 export default function Projects() {
   return (
     <section id="projects" className="at-projects-section max-w-7xl mx-auto px-6 sm:px-14 border-t border-white/5 scroll-mt-24 select-none">
@@ -128,17 +226,7 @@ export default function Projects() {
               className={`at-project-row group ${isReversed ? 'reversed' : ''}`}
             >
               {/* Media Stage */}
-              <div className="at-media-stage">
-                <div className="at-project-media">
-                  <img 
-                    src={project.image} 
-                    alt={project.title} 
-                    className="at-project-image"
-                    loading="lazy"
-                  />
-                  <span className="at-media-label">{project.mediaLabel}</span>
-                </div>
-              </div>
+              <ProjectMedia project={project} />
 
               {/* Project Copy */}
               <div className="at-project-copy">
