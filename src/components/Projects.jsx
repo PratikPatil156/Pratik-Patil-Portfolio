@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Plus, ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react';
 
 const FEATURED_PROJECTS = [
@@ -28,7 +28,8 @@ const FEATURED_PROJECTS = [
       { src: 'images/projects/novaquest-1.webp?v=1', label: 'Landing & Retrieval Terminal' },
       { src: 'images/projects/novaquest-2.webp?v=1', label: 'Private Workspace Sign Up' },
       { src: 'images/projects/novaquest-3.webp?v=1', label: 'Architecture & Security' },
-      { src: 'images/projects/novaquest-4.webp?v=1', label: 'Document Q&A Workspace' }
+      { src: 'images/projects/novaquest-4.webp?v=1', label: 'Document Q&A Workspace' },
+      { src: 'images/projects/novaquest-5.webp?v=1', label: 'Multilingual Hindi Q&A' }
     ],
     mediaLabel: 'NOVAQUEST // VECTOR ENGINE',
     liveUrl: 'https://novaquest-web.onrender.com/',
@@ -117,27 +118,105 @@ function ProjectMedia({ project }) {
     project.images && project.images.length > 0
       ? project.images
       : [{ src: project.image, label: project.title }];
-  const [activeIdx, setActiveIdx] = useState(0);
   const hasGallery = slides.length > 1;
-  const current = slides[activeIdx];
+  const extendedSlides = hasGallery
+    ? [slides[slides.length - 1], ...slides, slides[0]]
+    : slides;
+
+  const [trackIdx, setTrackIdx] = useState(hasGallery ? 1 : 0);
+  const [isTransitioning, setIsTransitioning] = useState(true);
+  const [isPaused, setIsPaused] = useState(false);
+
+  const activeDotIdx = hasGallery
+    ? (trackIdx - 1 + slides.length) % slides.length
+    : 0;
+
+  // Re-enable transition on the frame after an instant clone-to-real snap
+  useEffect(() => {
+    if (isTransitioning) return;
+    let raf1 = 0;
+    let raf2 = 0;
+    raf1 = requestAnimationFrame(() => {
+      raf2 = requestAnimationFrame(() => {
+        setIsTransitioning(true);
+      });
+    });
+    return () => {
+      cancelAnimationFrame(raf1);
+      cancelAnimationFrame(raf2);
+    };
+  }, [isTransitioning]);
+
+  // Fallback snap if transitionend doesn't fire (e.g. background tab)
+  useEffect(() => {
+    if (!hasGallery) return;
+    if (trackIdx !== 0 && trackIdx !== slides.length + 1) return;
+    const fallback = setTimeout(() => {
+      setIsTransitioning(false);
+      setTrackIdx(trackIdx === 0 ? slides.length : 1);
+    }, 750);
+    return () => clearTimeout(fallback);
+  }, [hasGallery, trackIdx, slides.length]);
+
+  useEffect(() => {
+    if (!hasGallery || isPaused) return;
+    const timer = setInterval(() => {
+      setIsTransitioning(true);
+      setTrackIdx((prev) => (prev >= slides.length + 1 ? slides.length + 1 : prev + 1));
+    }, 3200);
+    return () => clearInterval(timer);
+  }, [hasGallery, isPaused, slides.length]);
+
+  const handleTransitionEnd = (e) => {
+    if (e.target !== e.currentTarget || !hasGallery) return;
+    if (trackIdx === slides.length + 1) {
+      setIsTransitioning(false);
+      setTrackIdx(1);
+    } else if (trackIdx === 0) {
+      setIsTransitioning(false);
+      setTrackIdx(slides.length);
+    }
+  };
 
   const handlePrev = () => {
-    setActiveIdx((prev) => (prev - 1 + slides.length) % slides.length);
+    if (trackIdx <= 0) return;
+    setIsTransitioning(true);
+    setTrackIdx((prev) => prev - 1);
   };
 
   const handleNext = () => {
-    setActiveIdx((prev) => (prev + 1) % slides.length);
+    if (trackIdx >= slides.length + 1) return;
+    setIsTransitioning(true);
+    setTrackIdx((prev) => prev + 1);
   };
 
   return (
     <div className="at-media-stage">
-      <div className="at-project-media">
-        <img
-          src={current.src}
-          alt={hasGallery ? `${project.title} - ${current.label}` : project.title}
-          className="at-project-image"
-          loading="lazy"
-        />
+      <div
+        className="at-project-media group/media"
+        onMouseEnter={() => setIsPaused(true)}
+        onMouseLeave={() => setIsPaused(false)}
+      >
+        <div
+          onTransitionEnd={handleTransitionEnd}
+          className={`flex items-center will-change-transform ${
+            isTransitioning
+              ? 'transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]'
+              : ''
+          }`}
+          style={{ transform: `translateX(-${trackIdx * 100}%)` }}
+        >
+          {extendedSlides.map((slide, idx) => (
+            <div key={idx} className="w-full flex-shrink-0">
+              <img
+                src={slide.src}
+                alt={hasGallery ? `${project.title} - ${slide.label}` : project.title}
+                className="at-project-image"
+                loading={hasGallery ? 'eager' : 'lazy'}
+              />
+            </div>
+          ))}
+        </div>
         <span className="at-media-label">{project.mediaLabel}</span>
 
         {hasGallery && (
@@ -146,7 +225,7 @@ function ProjectMedia({ project }) {
               type="button"
               onClick={handlePrev}
               aria-label={`Previous ${project.title} screenshot`}
-              className="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-black/70 hover:bg-[#ccff00] text-white hover:text-black border border-white/20 hover:border-[#ccff00] backdrop-blur-md flex items-center justify-center transition-all duration-200 shadow-lg cursor-pointer"
+              className="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-black/65 hover:bg-[#ccff00] text-white hover:text-black border border-white/20 hover:border-[#ccff00] backdrop-blur-md flex items-center justify-center transition-all duration-200 shadow-lg cursor-pointer opacity-80 sm:opacity-0 sm:group-hover/media:opacity-100"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
@@ -154,53 +233,32 @@ function ProjectMedia({ project }) {
               type="button"
               onClick={handleNext}
               aria-label={`Next ${project.title} screenshot`}
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-black/70 hover:bg-[#ccff00] text-white hover:text-black border border-white/20 hover:border-[#ccff00] backdrop-blur-md flex items-center justify-center transition-all duration-200 shadow-lg cursor-pointer"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-black/65 hover:bg-[#ccff00] text-white hover:text-black border border-white/20 hover:border-[#ccff00] backdrop-blur-md flex items-center justify-center transition-all duration-200 shadow-lg cursor-pointer opacity-80 sm:opacity-0 sm:group-hover/media:opacity-100"
             >
               <ChevronRight className="w-4 h-4" />
             </button>
-          </>
-        )}
-      </div>
 
-      {hasGallery && (
-        <div className="mt-3 space-y-2">
-          <div className="flex items-center justify-between text-[11px] font-mono text-neutral-400 px-0.5">
-            <span className="text-neutral-300 truncate">{current.label}</span>
-            <span className="text-[#ccff00] font-semibold flex-shrink-0">
-              {String(activeIdx + 1).padStart(2, '0')} / {String(slides.length).padStart(2, '0')}
-            </span>
-          </div>
-
-          <div
-            className="grid gap-1.5 sm:gap-2"
-            style={{ gridTemplateColumns: `repeat(${Math.min(slides.length, 6)}, minmax(0, 1fr))` }}
-          >
-            {slides.map((slide, idx) => {
-              const isSelected = idx === activeIdx;
-              return (
+            <div className="absolute bottom-2.5 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/65 border border-white/10 backdrop-blur-md">
+              {slides.map((slide, idx) => (
                 <button
                   key={idx}
                   type="button"
-                  onClick={() => setActiveIdx(idx)}
-                  aria-label={`View ${slide.label}`}
-                  className={`relative rounded-md overflow-hidden border transition-all duration-200 aspect-[16/9] bg-[#090a10] cursor-pointer ${
-                    isSelected
-                      ? 'border-[#ccff00] ring-1 ring-[#ccff00]/50 opacity-100 scale-[1.02]'
-                      : 'border-white/10 opacity-55 hover:opacity-90 hover:border-white/30'
+                  onClick={() => {
+                    setIsTransitioning(true);
+                    setTrackIdx(idx + 1);
+                  }}
+                  aria-label={`Slide ${idx + 1}: ${slide.label}`}
+                  className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                    idx === activeDotIdx
+                      ? 'w-5 bg-[#ccff00]'
+                      : 'w-1.5 bg-white/40 hover:bg-white/75'
                   }`}
-                >
-                  <img
-                    src={slide.src}
-                    alt={`${project.title} thumbnail ${idx + 1}`}
-                    className="w-full h-full object-cover object-top"
-                    loading="lazy"
-                  />
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      )}
+                />
+              ))}
+            </div>
+          </>
+        )}
+      </div>
     </div>
   );
 }
