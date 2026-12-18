@@ -23,7 +23,13 @@ const FEATURED_PROJECTS = [
     category: 'MULTILINGUAL RAG DOCUMENT QA SYSTEM',
     tagline: 'Multilingual RAG architecture powered by LangChain & Groq.',
     description: 'Privacy-first self-hosted RAG platform answering English, Hindi, and Hinglish queries with LangChain, Groq API (LLaMA-3), ChromaDB vector store, and 100% Pytest chunk ID stability.',
-    image: 'images/projects/project-2.webp?v=5',
+    image: 'images/projects/novaquest-1.webp?v=1',
+    images: [
+      { src: 'images/projects/novaquest-1.webp?v=1', label: 'Landing & Retrieval Terminal' },
+      { src: 'images/projects/novaquest-2.webp?v=1', label: 'Private Workspace Sign Up' },
+      { src: 'images/projects/novaquest-3.webp?v=1', label: 'Architecture & Security' },
+      { src: 'images/projects/novaquest-4.webp?v=1', label: 'Document Q&A Workspace' }
+    ],
     mediaLabel: 'NOVAQUEST // VECTOR ENGINE',
     liveUrl: 'https://novaquest-web.onrender.com/',
     github: 'https://github.com/PratikPatil156',
@@ -165,7 +171,10 @@ function ProjectMedia({ project }) {
             </span>
           </div>
 
-          <div className="grid grid-cols-6 gap-1.5 sm:gap-2">
+          <div
+            className="grid gap-1.5 sm:gap-2"
+            style={{ gridTemplateColumns: `repeat(${Math.min(slides.length, 6)}, minmax(0, 1fr))` }}
+          >
             {slides.map((slide, idx) => {
               const isSelected = idx === activeIdx;
               return (
