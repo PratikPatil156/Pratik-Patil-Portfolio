@@ -4,17 +4,25 @@ import { Plus, ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react';
 const FEATURED_PROJECTS = [
   {
     num: '01.',
-    badge: 'Featured Platform',
-    title: 'SMARTHIRE ENTERPRISE',
-    category: 'AI RECRUITMENT & ATS MATCHING PLATFORM',
-    tagline: 'AI-driven resume screening with real-time ATS match scoring.',
-    description: 'Parses candidate resumes in real-time against job requirements with automated ATS scoring algorithms, interactive pipeline dashboards, Google Meet dynamic scheduling, and JWT/Bcrypt security.',
-    image: 'images/projects/project-1.webp?v=5',
-    mediaLabel: 'SMARTHIRE // ATS PLATFORM',
-    liveUrl: 'https://smarthire-web-xba5.onrender.com/',
+    badge: 'Stateful Agents & Tool Calling',
+    title: 'SMARTCHAT AI',
+    category: 'STATEFUL AI AGENT WITH TOOL CALLING',
+    tagline: 'Stateful AI agent with tool calling and SQLite session persistence.',
+    description: 'Developed a stateful AI agent with LangGraph and Groq LPU, implementing tool/function calling (Search, Math) and context management through SQLite-backed session persistence. Added LangSmith observability to trace tool calls and agent state across conversations.',
+    image: 'images/projects/smartchat-1.webp?v=1',
+    images: [
+      { src: 'images/projects/smartchat-1.webp?v=1', label: 'Landing Page' },
+      { src: 'images/projects/smartchat-2.webp?v=1', label: 'Capabilities & Stack' },
+      { src: 'images/projects/smartchat-3.webp?v=1', label: 'Chat Workspace' },
+      { src: 'images/projects/smartchat-4.webp?v=1', label: 'Tools & MCP Servers' },
+      { src: 'images/projects/smartchat-5.webp?v=1', label: 'Code Generation' },
+      { src: 'images/projects/smartchat-6.webp?v=1', label: 'Structured Responses' }
+    ],
+    mediaLabel: 'SMARTCHAT // STATEFUL AGENT',
+    liveUrl: 'https://smartchat-ai-jxzn.onrender.com/',
     github: 'https://github.com/PratikPatil156',
-    details: 'Architected with FastAPI, React.js, and MySQL. Features Bcrypt password encryption, PDF/DOCX multi-format parsers, and Docker containerization.',
-    stack: ['React.js', 'FastAPI', 'Python', 'MySQL', 'JWT Auth', 'Docker']
+    details: 'Stateful LangGraph architecture with checkpointed SQLite memory, real-time function calling, conversational context retrieval, and LangSmith telemetry.',
+    stack: ['Python', 'LangGraph', 'LangChain', 'LangSmith', 'Groq API', 'SQLite', 'Streamlit']
   },
   {
     num: '02.',
@@ -39,25 +47,17 @@ const FEATURED_PROJECTS = [
   },
   {
     num: '03.',
-    badge: 'Stateful Agents & Tool Calling',
-    title: 'SMARTCHAT AI',
-    category: 'STATEFUL AI AGENT WITH TOOL CALLING',
-    tagline: 'Stateful AI agent with tool calling and SQLite session persistence.',
-    description: 'Developed a stateful AI agent with LangGraph and Groq LPU, implementing tool/function calling (Search, Math) and context management through SQLite-backed session persistence. Added LangSmith observability to trace tool calls and agent state across conversations.',
-    image: 'images/projects/smartchat-1.webp?v=1',
-    images: [
-      { src: 'images/projects/smartchat-1.webp?v=1', label: 'Landing Page' },
-      { src: 'images/projects/smartchat-2.webp?v=1', label: 'Capabilities & Stack' },
-      { src: 'images/projects/smartchat-3.webp?v=1', label: 'Chat Workspace' },
-      { src: 'images/projects/smartchat-4.webp?v=1', label: 'Tools & MCP Servers' },
-      { src: 'images/projects/smartchat-5.webp?v=1', label: 'Code Generation' },
-      { src: 'images/projects/smartchat-6.webp?v=1', label: 'Structured Responses' }
-    ],
-    mediaLabel: 'SMARTCHAT // STATEFUL AGENT',
-    liveUrl: 'https://smartchat-ai-jxzn.onrender.com/',
+    badge: 'Featured Platform',
+    title: 'SMARTHIRE ENTERPRISE',
+    category: 'AI RECRUITMENT & ATS MATCHING PLATFORM',
+    tagline: 'AI-driven resume screening with real-time ATS match scoring.',
+    description: 'Parses candidate resumes in real-time against job requirements with automated ATS scoring algorithms, interactive pipeline dashboards, Google Meet dynamic scheduling, and JWT/Bcrypt security.',
+    image: 'images/projects/project-1.webp?v=5',
+    mediaLabel: 'SMARTHIRE // ATS PLATFORM',
+    liveUrl: 'https://smarthire-web-xba5.onrender.com/',
     github: 'https://github.com/PratikPatil156',
-    details: 'Stateful LangGraph architecture with checkpointed SQLite memory, real-time function calling, conversational context retrieval, and LangSmith telemetry.',
-    stack: ['Python', 'LangGraph', 'LangChain', 'LangSmith', 'Groq API', 'SQLite', 'Streamlit']
+    details: 'Architected with FastAPI, React.js, and MySQL. Features Bcrypt password encryption, PDF/DOCX multi-format parsers, and Docker containerization.',
+    stack: ['React.js', 'FastAPI', 'Python', 'MySQL', 'JWT Auth', 'Docker']
   },
   {
     num: '04.',
