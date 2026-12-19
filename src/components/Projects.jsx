@@ -8,7 +8,7 @@ const FEATURED_PROJECTS = [
     title: 'SMARTCHAT AI',
     category: 'STATEFUL AI AGENT WITH TOOL CALLING',
     tagline: 'Stateful AI agent with tool calling and SQLite session persistence.',
-    description: 'Developed a stateful AI agent with LangGraph and Groq LPU, implementing tool/function calling (Search, Math) and context management through SQLite-backed session persistence. Added LangSmith observability to trace tool calls and agent state across conversations.',
+    description: 'Developed a full-stack stateful AI agent using FastAPI, React.js, LangGraph, and Groq API, with MCP plugin support, built-in tools (Web Search, Stock Price, Calculator, Document Search via scikit-learn), and PostgreSQL (Neon) + SQLite session persistence.',
     image: 'images/projects/smartchat-1.webp?v=1',
     images: [
       { src: 'images/projects/smartchat-1.webp?v=1', label: 'Landing Page' },
@@ -21,16 +21,16 @@ const FEATURED_PROJECTS = [
     mediaLabel: 'SMARTCHAT // STATEFUL AGENT',
     liveUrl: 'https://smartchat-ai-jxzn.onrender.com/',
     github: 'https://github.com/PratikPatil156',
-    details: 'Stateful LangGraph architecture with checkpointed SQLite memory, real-time function calling, conversational context retrieval, and LangSmith telemetry.',
-    stack: ['Python', 'LangGraph', 'LangChain', 'LangSmith', 'Groq API', 'SQLite', 'Streamlit']
+    details: 'Full-stack LangGraph agent with FastAPI, React.js + Tailwind CSS, MCP integrations, PostgreSQL (Neon) & SQLite persistence, Docker containerization, and Render deployment.',
+    stack: ['Python', 'FastAPI', 'LangGraph', 'Groq API', 'React.js', 'Tailwind CSS', 'PostgreSQL (Neon)', 'SQLite', 'scikit-learn', 'MCP', 'Docker', 'Render']
   },
   {
     num: '02.',
     badge: 'Generative AI & RAG',
     title: 'NOVAQUEST AI',
     category: 'MULTILINGUAL RAG DOCUMENT QA SYSTEM',
-    tagline: 'Multilingual RAG architecture powered by LangChain & Groq.',
-    description: 'Privacy-first self-hosted RAG platform answering English, Hindi, and Hinglish queries with LangChain, Groq API (LLaMA-3), ChromaDB vector store, and 100% Pytest chunk ID stability.',
+    tagline: 'Multilingual RAG architecture powered by LangChain, Groq LLM & pgvector.',
+    description: 'Privacy-first RAG platform answering English, Hindi, and Hinglish queries over PDF, TXT, and Markdown files using hybrid pgvector + BM25 RRF retrieval, Gemini Embeddings, Groq LLM streaming, and Brevo email OTP authentication.',
     image: 'images/projects/novaquest-1.webp?v=1',
     images: [
       { src: 'images/projects/novaquest-1.webp?v=1', label: 'Landing & Retrieval Terminal' },
@@ -42,8 +42,8 @@ const FEATURED_PROJECTS = [
     mediaLabel: 'NOVAQUEST // VECTOR ENGINE',
     liveUrl: 'https://novaquest-web.onrender.com/',
     github: 'https://github.com/PratikPatil156',
-    details: 'Sub-second semantic vector retrieval with ChromaDB, multi-turn conversational memory, cross-lingual embeddings, and REST endpoints.',
-    stack: ['LangChain', 'ChromaDB', 'Groq API', 'Python', 'FastAPI', 'Docker']
+    details: 'Built with Python, FastAPI, React.js + Vite, PostgreSQL (pgvector), LangChain, Groq LLM, Gemini Embeddings, LangSmith tracing, Brevo OTP security, and deployed on Render.',
+    stack: ['Python', 'FastAPI', 'React.js', 'Vite', 'PostgreSQL (pgvector)', 'LangChain', 'Groq LLM', 'Gemini Embeddings', 'LangSmith', 'Brevo', 'Render']
   },
   {
     num: '03.',
@@ -78,8 +78,8 @@ const FEATURED_PROJECTS = [
     mediaLabel: 'SMARTHIRE // ATS PLATFORM',
     liveUrl: 'https://smarthire-web-xba5.onrender.com/',
     github: 'https://github.com/PratikPatil156',
-    details: 'Architected with FastAPI, React.js, and MySQL. Features Bcrypt password encryption, PDF/DOCX multi-format parsers, and Docker containerization.',
-    stack: ['React.js', 'FastAPI', 'Python', 'MySQL', 'JWT Auth', 'Docker']
+    details: 'Architected with React.js, Tailwind CSS, FastAPI, Python, and MySQL (TiDB Cloud). Features REST APIs, JWT auth, bcrypt encryption, PDF/DOCX parsers, and Docker containerization.',
+    stack: ['React.js', 'Tailwind CSS', 'FastAPI', 'Python', 'MySQL (TiDB Cloud)', 'REST APIs', 'JWT', 'bcrypt', 'Docker']
   },
   {
     num: '04.',
