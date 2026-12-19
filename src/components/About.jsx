@@ -37,19 +37,19 @@ export default function About({ onOpenAura }) {
           <div className="rounded-3xl bg-[#0f0f12]/90 border border-white/10 p-6 sm:p-10 lg:p-12 shadow-[0_20px_60px_rgba(0,0,0,0.8)] backdrop-blur-2xl space-y-5">
             
             <p className="text-neutral-300 text-sm sm:text-[15px] lg:text-base leading-relaxed font-sans">
-              Hey, I'm <strong className="text-white font-bold">Pratik Patil</strong> — an <strong className="text-white font-semibold">AI Developer &amp; Python Full Stack Engineer</strong> with 11 months of internship experience at <strong className="text-white font-semibold">Star Softech</strong> building production web apps and intelligent automation systems using <strong className="text-white font-semibold">Python</strong>, <strong className="text-white font-semibold">FastAPI</strong>, <strong className="text-white font-semibold">React.js</strong>, and <strong className="text-white font-semibold">MySQL</strong>.
+              Hey, I'm <strong className="text-white font-bold">Pratik Patil</strong>, an <strong className="text-white font-semibold">AI Engineer &amp; Python Full-Stack Developer</strong> who builds AI products end to end, not just demos.
             </p>
 
             <p className="text-neutral-300 text-sm sm:text-[15px] lg:text-base leading-relaxed font-sans">
-              I engineer end-to-end <strong className="text-white font-semibold">Generative AI</strong> &amp; full-stack workflows — from privacy-first <strong className="text-white font-semibold">RAG pipelines</strong> (ChromaDB, FAISS, Hugging Face) and stateful <strong className="text-white font-semibold">LangGraph / LangChain</strong> multi-agent systems with SQLite persistence to LLM integrations (<strong className="text-white font-semibold">Groq, OpenAI, Claude, Gemini</strong>) and scalable REST APIs.
+              I've shipped a <strong className="text-white font-semibold">multilingual hybrid RAG platform</strong> (pgvector + BM25, English/Hindi/Hinglish), a <strong className="text-white font-semibold">stateful LangGraph agent</strong> with vision, voice and MCP tools, and an <strong className="text-white font-semibold">AI recruitment platform</strong> with resume parsing and ATS scoring. All three are deployed live with <strong className="text-white font-semibold">JWT auth</strong>, <strong className="text-white font-semibold">OTP verification</strong>, <strong className="text-white font-semibold">SSE streaming</strong> and <strong className="text-white font-semibold">Docker</strong>.
             </p>
 
             <p className="text-neutral-300 text-sm sm:text-[15px] lg:text-base leading-relaxed font-sans">
-              <strong className="text-white font-semibold">Education:</strong> B.Tech in Computer Science &amp; Engineering (2026, <strong className="text-white font-semibold">CGPA: 7.8</strong>) from <strong className="text-white font-semibold">D.Y. Patil Agriculture &amp; Technical University, Kolhapur</strong>.
+              I bring <strong className="text-white font-semibold">11 months of hands-on experience</strong> at <strong className="text-white font-semibold">Star Softech</strong>, where I developed full-stack web applications using <strong className="text-white font-semibold">React.js</strong>, <strong className="text-white font-semibold">FastAPI</strong>, <strong className="text-white font-semibold">Python</strong>, and <strong className="text-white font-semibold">MySQL</strong>, focusing on building scalable and reliable solutions.
             </p>
 
             <p className="text-neutral-300 text-sm sm:text-[15px] lg:text-base leading-relaxed font-sans">
-              <strong className="text-white font-semibold">Certifications:</strong> Artificial Intelligence Program &amp; Applied Data Science Program (<strong className="text-white font-semibold">SmartBridge</strong>). <strong className="text-white font-semibold">Languages:</strong> English (Professional) and Hindi (Native).
+              I hold a <strong className="text-white font-semibold">B.Tech in CSE</strong> (2026, <strong className="text-white font-semibold">CGPA 7.8</strong>) from <strong className="text-white font-semibold">D.Y. Patil Agriculture &amp; Technical University, Kolhapur, Maharashtra</strong>.
             </p>
 
             <p className="text-neutral-400 text-sm sm:text-[15px] lg:text-base leading-relaxed font-sans pt-1">
