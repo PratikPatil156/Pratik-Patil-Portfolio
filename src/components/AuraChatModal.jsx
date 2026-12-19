@@ -42,7 +42,7 @@ export default function AuraChatModal({ isOpen: controlledOpen, setIsOpen: setCo
   const [messages, setMessages] = useState([
     {
       sender: 'aura',
-      text: "Hi! I'm AURA, Pratik's AI portfolio assistant. Ask me about his 3 live AI products (SmartChat AI, NovaQuest AI, SmartHire), tech stack, Star Softech experience, B.Tech CSE education, certifications, or hiring info in English, Hindi or Hinglish!"
+      text: "Hi! I'm VERA, Pratik's AI portfolio assistant. Ask me about his 3 live AI products (SmartChat AI, NovaQuest AI, SmartHire), tech stack, Star Softech experience, B.Tech CSE education, certifications, or hiring info in English, Hindi or Hinglish!"
     }
   ]);
   const [input, setInput] = useState('');
@@ -80,14 +80,14 @@ export default function AuraChatModal({ isOpen: controlledOpen, setIsOpen: setCo
         <button
           onClick={() => setIsOpen(!isOpen)}
           className="flex items-center gap-2 sm:gap-2.5 px-3 py-2 sm:px-4 sm:py-2.5 rounded-full bg-[#11131a]/90 border border-white/15 hover:border-[#ccff00]/60 text-white shadow-2xl backdrop-blur-xl transition-all duration-300 group hover:scale-105"
-          aria-label="Chat with AURA"
+          aria-label="Chat with VERA"
         >
           <div className="w-6 h-6 rounded-full bg-[#ccff00]/20 flex items-center justify-center text-[#ccff00]">
             <Bot className="w-3.5 h-3.5" />
           </div>
           <span className="text-xs font-semibold tracking-wider font-display">
             <span className="hidden sm:inline">Chat with </span>
-            <strong className="text-[#ccff00]">AURA</strong>
+            <strong className="text-[#ccff00]">VERA</strong>
           </span>
           <span className="w-2 h-2 rounded-full bg-[#ccff00] shadow-[0_0_8px_#ccff00] animate-pulse"></span>
         </button>
@@ -103,13 +103,13 @@ export default function AuraChatModal({ isOpen: controlledOpen, setIsOpen: setCo
                 <Sparkles className="w-4 h-4" />
               </div>
               <div>
-                <div className="text-xs font-bold text-white tracking-wide">AURA AI Assistant</div>
+                <div className="text-xs font-bold text-white tracking-wide">VERA AI Assistant</div>
                 <div className="text-[10px] text-neutral-400 font-mono">Portfolio Knowledge • Active</div>
               </div>
             </div>
             <button 
               onClick={() => setIsOpen(false)}
-              aria-label="Close AURA chat"
+              aria-label="Close VERA chat"
               className="p-1 rounded-lg text-neutral-400 hover:text-white hover:bg-white/10 cursor-pointer"
             >
               <X className="w-4 h-4" />
@@ -132,7 +132,7 @@ export default function AuraChatModal({ isOpen: controlledOpen, setIsOpen: setCo
             {isTyping && (
               <div className="text-[11px] text-neutral-500 font-mono flex items-center gap-1.5">
                 <span className="w-2 h-2 rounded-full bg-[#ccff00] animate-ping"></span>
-                <span>AURA is searching knowledge chunks...</span>
+                <span>VERA is searching knowledge chunks...</span>
               </div>
             )}
             <div ref={messagesEndRef} />

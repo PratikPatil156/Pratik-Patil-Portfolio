@@ -35,7 +35,7 @@ const INTENTS = [
   {
     id: 'greeting',
     patterns: [
-      /^(hi|hii+|hello|hey|yo|hola|namaste|hlo)\b/i,
+      /^(hi|hii+|hello|hey|yo|hola|namaste|hlo|vera)\b/i,
       'good morning',
       'good afternoon',
       'good evening',
@@ -43,9 +43,10 @@ const INTENTS = [
       'who are you',
       'kaise ho',
       'kaun ho',
+      'vera',
     ],
-    en: "Hey there! I'm AURA, Pratik Patil's portfolio assistant. You can ask me about his 3 live-deployed AI products (SmartChat AI, NovaQuest AI, SmartHire), his Star Softech experience, tech stack, B.Tech CSE education, certifications, or hiring details!",
-    hi: "Namaste! Main AURA hoon, Pratik Patil ki AI portfolio assistant. Aap mujhse unke 3 live AI products (SmartChat AI, NovaQuest AI, SmartHire), Star Softech experience, tech stack, B.Tech CSE education, certifications ya contact details ke baare me pooch sakte hain!",
+    en: "Hey there! I'm VERA, Pratik Patil's portfolio assistant. You can ask me about his 3 live-deployed AI products (SmartChat AI, NovaQuest AI, SmartHire), his Star Softech experience, tech stack, B.Tech CSE education, certifications, or hiring details!",
+    hi: "Namaste! Main VERA hoon, Pratik Patil ki AI portfolio assistant. Aap mujhse unke 3 live AI products (SmartChat AI, NovaQuest AI, SmartHire), Star Softech experience, tech stack, B.Tech CSE education, certifications ya contact details ke baare me pooch sakte hain!",
   },
   {
     id: 'smartchat',

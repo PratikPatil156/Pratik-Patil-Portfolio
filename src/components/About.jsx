@@ -53,7 +53,7 @@ export default function About({ onOpenAura }) {
             </p>
 
             <p className="text-neutral-400 text-sm sm:text-[15px] lg:text-base leading-relaxed font-sans pt-1">
-              Curious about my work? Meet <strong className="text-white font-semibold">AURA</strong>, your guide to my projects, technical stack, and resume.
+              Curious about my work? Meet <strong className="text-white font-semibold">VERA</strong>, your guide to my projects, technical stack, and resume.
             </p>
 
             <div className="pt-2">
@@ -62,7 +62,7 @@ export default function About({ onOpenAura }) {
                 onClick={onOpenAura}
                 className="inline-flex items-center gap-1.5 text-xs font-mono font-bold tracking-[0.2em] text-[#ccff00] hover:text-[#d9ff33] transition-colors uppercase group cursor-pointer"
               >
-                <span>MEET AURA</span>
+                <span>MEET VERA</span>
                 <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
               </button>
             </div>
