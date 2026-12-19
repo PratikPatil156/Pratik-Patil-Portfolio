@@ -52,7 +52,29 @@ const FEATURED_PROJECTS = [
     category: 'AI RECRUITMENT & ATS MATCHING PLATFORM',
     tagline: 'AI-driven resume screening with real-time ATS match scoring.',
     description: 'Parses candidate resumes in real-time against job requirements with automated ATS scoring algorithms, interactive pipeline dashboards, Google Meet dynamic scheduling, and JWT/Bcrypt security.',
-    image: 'images/projects/project-1.webp?v=5',
+    image: 'images/projects/smarthire-1.webp?v=1',
+    images: [
+      { src: 'images/projects/smarthire-1.webp?v=1', label: 'Landing Page' },
+      { src: 'images/projects/smarthire-2.webp?v=1', label: 'HR Portal Overview' },
+      { src: 'images/projects/smarthire-3.webp?v=1', label: 'Account Registration' },
+      { src: 'images/projects/smarthire-4.webp?v=1', label: 'HR Analytics Dashboard' },
+      { src: 'images/projects/smarthire-5.webp?v=1', label: 'AI Hiring Assistant' },
+      { src: 'images/projects/smarthire-6.webp?v=1', label: 'Job Openings' },
+      { src: 'images/projects/smarthire-7.webp?v=1', label: 'Candidates & AI Scores' },
+      { src: 'images/projects/smarthire-8.webp?v=1', label: 'AI Resume Analysis' },
+      { src: 'images/projects/smarthire-9.webp?v=1', label: 'Interview Command Board' },
+      { src: 'images/projects/smarthire-10.webp?v=1', label: 'Recommendation Matrix' },
+      { src: 'images/projects/smarthire-11.webp?v=1', label: 'HR Recruiter Profile' },
+      { src: 'images/projects/smarthire-12.webp?v=1', label: 'Admin System Health' },
+      { src: 'images/projects/smarthire-13.webp?v=1', label: 'Skills & Tags Directory' },
+      { src: 'images/projects/smarthire-14.webp?v=1', label: 'Activity Audit Log' },
+      { src: 'images/projects/smarthire-15.webp?v=1', label: 'Candidate Dashboard' },
+      { src: 'images/projects/smarthire-16.webp?v=1', label: 'Candidate Resume Insights' },
+      { src: 'images/projects/smarthire-17.webp?v=1', label: 'Recommended Jobs' },
+      { src: 'images/projects/smarthire-18.webp?v=1', label: 'Saved Opportunities' },
+      { src: 'images/projects/smarthire-19.webp?v=1', label: 'My Applications & Call' },
+      { src: 'images/projects/smarthire-20.webp?v=1', label: 'Candidate Profile' }
+    ],
     mediaLabel: 'SMARTHIRE // ATS PLATFORM',
     liveUrl: 'https://smarthire-web-xba5.onrender.com/',
     github: 'https://github.com/PratikPatil156',
@@ -207,11 +229,16 @@ function ProjectMedia({ project }) {
           style={{ transform: `translateX(-${trackIdx * 100}%)` }}
         >
           {extendedSlides.map((slide, idx) => (
-            <div key={idx} className="w-full flex-shrink-0">
+            <div
+              key={idx}
+              className={`w-full flex-shrink-0 ${
+                hasGallery ? 'aspect-[2/1] flex items-center justify-center bg-[#090a10]' : ''
+              }`}
+            >
               <img
                 src={slide.src}
                 alt={hasGallery ? `${project.title} - ${slide.label}` : project.title}
-                className="at-project-image"
+                className={hasGallery ? 'w-full h-full object-contain' : 'at-project-image'}
                 loading={hasGallery ? 'eager' : 'lazy'}
               />
             </div>
@@ -238,7 +265,11 @@ function ProjectMedia({ project }) {
               <ChevronRight className="w-4 h-4" />
             </button>
 
-            <div className="absolute bottom-2.5 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/65 border border-white/10 backdrop-blur-md">
+            <div
+              className={`absolute bottom-2.5 left-1/2 -translate-x-1/2 flex items-center px-2.5 py-1 rounded-full bg-black/65 border border-white/10 backdrop-blur-md max-w-[92%] ${
+                slides.length > 8 ? 'gap-1' : 'gap-1.5'
+              }`}
+            >
               {slides.map((slide, idx) => (
                 <button
                   key={idx}
@@ -248,9 +279,13 @@ function ProjectMedia({ project }) {
                     setTrackIdx(idx + 1);
                   }}
                   aria-label={`Slide ${idx + 1}: ${slide.label}`}
-                  className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                  className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer flex-shrink-0 ${
                     idx === activeDotIdx
-                      ? 'w-5 bg-[#ccff00]'
+                      ? slides.length > 8
+                        ? 'w-4 bg-[#ccff00]'
+                        : 'w-5 bg-[#ccff00]'
+                      : slides.length > 8
+                      ? 'w-1 bg-white/40 hover:bg-white/75'
                       : 'w-1.5 bg-white/40 hover:bg-white/75'
                   }`}
                 />
